@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antonia’s December Soundtrack ✦</title>
+  <style>
+    :root {
+      --bg-base: #0d0614;
+      --bg-plum: #1b0d2b;
+      --card-violet: #25133a;
+      --card-berry: #321438;
+      --card-indigo: #1a1236;
+      --gold: #e4c588;
+      --lavender: #cbb6f8;
+      --text-main: #f6f2ff;
+      --text-muted: #b4a3d4;
+      --border-subtle: rgba(203, 182, 248, 0.2);
+      --border-gold: rgba(228, 197, 136, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(114, 46, 179, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(168, 56, 128, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, #1f0e33 0%, var(--bg-base) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+      opacity: 0.92;
+    }
+
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    header h1 span {
+      color: var(--lavender);
+      font-style: italic;
+    }
+
+    .love-note-card {
+      max-width: 680px;
+      margin: 0 auto 1.85rem;
+      padding: 1.35rem 1.65rem;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(45, 22, 71, 0.72), rgba(24, 11, 40, 0.82));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 20px rgba(203, 182, 248, 0.06);
+      text-align: center;
+      position: relative;
+    }
+
+    .love-note-card p {
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .love-note-card .note-ornament {
+      display: block;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      margin-bottom: 0.5rem;
+      opacity: 0.85;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      margin: 0 auto 2.25rem;
+      padding: 0.6rem 1.2rem;
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(37, 19, 58, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .progress-pill {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border-subtle);
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .toggle-label:hover {
+      color: var(--text-main);
+    }
+
+    .toggle-label input {
+      accent-color: var(--lavender);
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--gold);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .door-wrapper {
+      perspective: 1100px;
+      height: 165px;
+    }
+
+    .door-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: rgba(18, 9, 30, 0.85);
+      border: 1px dashed var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .door-wrapper.is-open .door-card:hover {
+      background: rgba(34, 17, 56, 0.9);
+      border-color: var(--lavender);
+    }
+
+    .door-inside {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .inside-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .song-preview {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .artist-preview {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .replay-hint {
+      font-size: 0.66rem;
+      color: var(--lavender);
+      margin-top: 0.2rem;
+      opacity: 0.85;
+    }
+
+    .door-front {
+      position: absolute;
+      inset: -1px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, var(--card-violet), #160a24);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-origin: left center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s;
+      backface-visibility: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .door-wrapper:nth-child(3n) .door-front {
+      background: linear-gradient(155deg, var(--card-berry), #19091e);
+    }
+
+    .door-wrapper:nth-child(4n) .door-front {
+      background: linear-gradient(155deg, var(--card-indigo), #100a24);
+    }
+
+    .door-ornament {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      color: var(--gold);
+      opacity: 0.45;
+      font-size: 0.85rem;
+    }
+
+    .door-front:hover {
+      border-color: var(--border-gold);
+      box-shadow: 0 12px 28px rgba(138, 79, 214, 0.25);
+    }
+
+    .day-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.35rem;
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .door-wrapper.is-unlocked .day-number {
+      color: var(--gold);
+    }
+
+    .door-status {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .door-wrapper.is-unlocked .door-status {
+      color: var(--lavender);
+    }
+
+    .door-wrapper.is-open .door-front {
+      transform: rotateY(-114deg);
+      pointer-events: none;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 14, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: linear-gradient(165deg, #221136 0%, #130820 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 2.1rem 1.75rem 1.75rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(139, 75, 219, 0.15);
+      text-align: center;
+      animation: modalFade 0.28s ease-out;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+      border-color: var(--gold);
+    }
+
+    .modal-day {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.55rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-artist {
+      color: var(--lavender);
+      font-size: 0.95rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .player-box {
+      margin-bottom: 1.25rem;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 175px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-apple {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(228, 197, 136, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .btn-apple:hover {
+      background: var(--gold);
+      color: #130820;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="ambient-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">✦ 24 Days of Music · December ✦</div>
+      <h1>For <span>Antonia</span></h1>
+    </header>
+
+    <section class="love-note-card">
+      <span class="note-ornament">✦ ❄ ✦</span>
+      <p>
+        The first advent calendar i have ever give had to be for you!!! And since we are not businesswoman yet, I made it virtual. Most of the songs are in Spanish, so I hope you like them and if you can´t translate them, you have a girlfriend you can ask or maybe can be a dateidea translate the calendar. Don´t be anxious and open one by one every day! Made with all the lesbian love in my chest &lt;3
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <span class="progress-pill" id="progress-text">0 / 24 opened</span>
+      <span class="divider"></span>
+      <label class="toggle-label">
+        <input type="checkbox" id="preview-mode" />
+        <span>Preview all days</span>
+      </label>
+      <span class="divider"></span>
+      <button class="btn-ghost" id="reset-btn">Reset doors</button>
+    </div>
+
+    <main class="calendar-grid" id="calendar-grid"></main>
+
+    <footer>
+      Made for Antonia · Open Source (MIT License)
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="song-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <span class="modal-day" id="modal-day">December 1</span>
+      <h2 class="modal-title" id="modal-title">Song Title</h2>
+      <p class="modal-artist" id="modal-artist">Artist</p>
+      <div class="player-box" id="player-box"></div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-apple" id="modal-apple-link">
+        Open in Apple Music ↗
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const TRACKLIST = [
+      {
+        day: 1,
+        title: "Mickey (feat. 60k Cvndy)",
+        artist: "Sticky M.A.",
+        appleMusicUrl: "https://music.apple.com/es/album/mickey-feat-60k-cvndy/1860856778?i=1860856785"
+      },
+      {
+        day: 2,
+        title: "LA VIDA ES SUEÑO DE UNA NOCHE DE VERANO",
+        artist: "Nico Miseria & A.Dense",
+        appleMusicUrl: "https://music.apple.com/es/album/la-vida-es-sue%C3%B1o-de-una-noche-de-verano/1744022084?i=1744022483"
+      },
+      {
+        day: 3,
+        title: "we fell in love in october",
+        artist: "girl in red",
+        appleMusicUrl: "https://music.apple.com/es/album/we-fell-in-love-in-october/1441416633?i=1441416638"
+      },
+      {
+        day: 4,
+        title: "I'll Call You Mine",
+        artist: "girl in red",
+        appleMusicUrl: "https://music.apple.com/es/album/ill-call-you-mine/1563888210?i=1563888626"
+      },
+      {
+        day: 5,
+        title: "suave",
+        artist: "AKRIILA",
+        appleMusicUrl: "https://music.apple.com/es/album/suave/6800933975?i=6800933994"
+      },
+      {
+        day: 6,
+        title: "$$$",
+        artist: "UGLY",
+        appleMusicUrl: "https://music.apple.com/es/album/%24%24%24/6773070709?i=6773071115"
+      },
+      {
+        day: 7,
+        title: "We Are the People",
+        artist: "Empire of the Sun",
+        appleMusicUrl: "https://music.apple.com/es/album/we-are-the-people/1449912306?i=1449912319"
+      },
+      {
+        day: 8,
+        title: "ONEBODY",
+        artist: "Zorza & Promis3",
+        appleMusicUrl: "https://music.apple.com/es/album/onebody/6771737130?i=6771737134"
+      },
+      {
+        day: 9,
+        title: "Palabras Mágicas",
+        artist: "L'haine & Ugly",
+        appleMusicUrl: "https://music.apple.com/es/album/palabras-m%C3%A1gicas/6767535501?i=6767535974"
+      },
+      {
+        day: 10,
+        title: "Everything is romantic",
+        artist: "Charli xcx",
+        appleMusicUrl: "https://music.apple.com/es/album/everything-is-romantic/1739079974?i=1739080358"
+      },
+      {
+        day: 11,
+        title: "She Will Be Loved",
+        artist: "Maroon 5",
+        appleMusicUrl: "https://music.apple.com/es/album/she-will-be-loved/1440851650?i=1440851722"
+      },
+      {
+        day: 12,
+        title: "PINK PINK",
+        artist: "rusowsky",
+        appleMusicUrl: "https://music.apple.com/es/album/pink-pink/1810078231?i=1810078251"
+      },
+      {
+        day: 13,
+        title: "VOYCONTODO",
+        artist: "Ralphie Choo",
+        appleMusicUrl: "https://music.apple.com/es/album/voycontodo/1703711999?i=1703712316"
+      },
+      {
+        day: 14,
+        title: "Hydrangea (feat. Dreemy)",
+        artist: "mvrk",
+        appleMusicUrl: "https://music.apple.com/es/album/hydrangea-feat-dreemy/1695336841?i=1695336847"
+      },
+      {
+        day: 15,
+        title: "Malaquita",
+        artist: "Gara Durán",
+        appleMusicUrl: "https://music.apple.com/es/album/malaquita/1874966053?i=1874966058"
+      },
+      {
+        day: 16,
+        title: "Niebla",
+        artist: "mvrk & Sneaky wh",
+        appleMusicUrl: "https://music.apple.com/es/album/niebla/1727781764?i=1727782038"
+      },
+      {
+        day: 17,
+        title: "A Mi Cama",
+        artist: "¿Téo?",
+        appleMusicUrl: "https://music.apple.com/es/album/a-mi-cama/1663942351?i=1663942353"
+      },
+      {
+        day: 18,
+        title: "brujita",
+        artist: "rusowsky & Saramalacara",
+        appleMusicUrl: "https://music.apple.com/es/album/brujita/1756786780?i=1756786950"
+      },
+      {
+        day: 19,
+        title: "ORO (feat. Polimá Westcoast)",
+        artist: "Juicy BAE",
+        appleMusicUrl: "https://music.apple.com/es/album/oro-feat-polim%C3%A1-westcoast/1804619432?i=1804619445"
+      },
+      {
+        day: 20,
+        title: "8 AM",
+        artist: "NICKI NICOLE & Young Miko",
+        appleMusicUrl: "https://music.apple.com/es/album/8-am/1687714012?i=1687714025"
+      },
+      {
+        day: 21,
+        title: "Bebé",
+        artist: "DRED BEY",
+        appleMusicUrl: "https://music.apple.com/es/album/beb%C3%A9/1695554790?i=1695555190"
+      },
+      {
+        day: 22,
+        title: "ALTAGAMA",
+        artist: "rusowsky",
+        appleMusicUrl: "https://music.apple.com/es/album/altagama/1810078231?i=1810078253"
+      },
+      {
+        day: 23,
+        title: "SKR SKR",
+        artist: "Recycled J & mvrk",
+        appleMusicUrl: "https://music.apple.com/es/album/skr-skr/1791593525?i=1791593527"
+      },
+      {
+        day: 24,
+        title: "AMOR DE GANGS7ER",
+        artist: "Bon Calso",
+        appleMusicUrl: "https://music.apple.com/es/album/amor-de-gangs7er/6798207480?i=6798208674"
+      }
+    ];
+
+    const STORAGE_KEY = "antonia_advent_opened_v1";
+    let openedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const gridEl = document.getElementById("calendar-grid");
+    const previewCheckbox = document.getElementById("preview-mode");
+    const resetBtn = document.getElementById("reset-btn");
+    const progressText = document.getElementById("progress-text");
+    const modal = document.getElementById("song-modal");
+    const modalClose = document.getElementById("modal-close");
+
+    function toAppleMusicEmbed(urlString) {
+      try {
+        const parsed = new URL(urlString);
+        if (parsed.hostname === "music.apple.com") {
+          parsed.hostname = "embed.music.apple.com";
+        }
+        return parsed.toString();
+      } catch (e) {
+        return urlString;
+      }
+    }
+
+    function isDayUnlocked(dayNumber) {
+      if (previewCheckbox.checked) return true;
+      const now = new Date();
+      return now.getMonth() === 11 && now.getDate() >= dayNumber;
+    }
+
+    function updateProgress() {
+      progressText.textContent = `${openedDays.size} / 24 opened`;
+    }
+
+    const ORNAMENTS = ["✦", "❄", "✧", "⋆"];
+
+    function renderCalendar() {
+      gridEl.innerHTML = "";
+      updateProgress();
+
+      TRACKLIST.forEach((item, idx) => {
+        const unlocked = isDayUnlocked(item.day);
+        const isOpen = openedDays.has(item.day);
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "door-wrapper";
+        if (unlocked) wrapper.classList.add("is-unlocked");
+        if (isOpen) wrapper.classList.add("is-open");
+
+        const ornament = ORNAMENTS[idx % ORNAMENTS.length];
+
+        wrapper.innerHTML = `
+          <div class="door-card">
+            <div class="door-inside">
+              <span class="inside-tag">Dec ${item.day}</span>
+              <span class="song-preview">${item.title}</span>
+              <span class="artist-preview">${item.artist}</span>
+              <span class="replay-hint">Tap to play</span>
+            </div>
+            <div class="door-front">
+              <span class="door-ornament">${ornament}</span>
+              <span class="day-number">${item.day}</span>
+              <span class="door-status">${unlocked ? "Open" : "Dec " + item.day}</span>
+            </div>
+          </div>
+        `;
+
+        wrapper.addEventListener("click", () => handleDoorClick(item, wrapper));
+        gridEl.appendChild(wrapper);
+      });
+    }
+
+    function handleDoorClick(item, wrapper) {
+      if (!isDayUnlocked(item.day)) {
+        wrapper.classList.remove("shake");
+        void wrapper.offsetWidth;
+        wrapper.classList.add("shake");
+        return;
+      }
+
+      const wasAlreadyOpen = openedDays.has(item.day);
+
+      openedDays.add(item.day);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
+      wrapper.classList.add("is-open");
+      updateProgress();
+
+      setTimeout(() => openModal(item), wasAlreadyOpen ? 60 : 320);
+    }
+
+    function openModal(item) {
+      document.getElementById("modal-day").textContent = `December ${item.day}`;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-artist").textContent = item.artist;
+
+      const externalBtn = document.getElementById("modal-apple-link");
+      externalBtn.href = item.appleMusicUrl;
+
+      const playerBox = document.getElementById("player-box");
+      playerBox.innerHTML = "";
+
+      const iframe = document.createElement("iframe");
+      iframe.src = toAppleMusicEmbed(item.appleMusicUrl);
+      iframe.allow = "autoplay *; encrypted-media *; fullscreen *; clipboard-write";
+      iframe.frameBorder = "0";
+      iframe.height = "175";
+      iframe.style.width = "100%";
+      iframe.style.overflow = "hidden";
+      iframe.style.borderRadius = "12px";
+      iframe.sandbox = "allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation";
+
+      playerBox.appendChild(iframe);
+      modal.classList.add("active");
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      document.getElementById("player-box").innerHTML = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    previewCheckbox.addEventListener("change", renderCalendar);
+
+    resetBtn.addEventListener("click", () => {
+      if (confirm("Are you sure you want to close all opened doors?")) {
+        openedDays.clear();
+        localStorage.removeItem(STORAGE_KEY);
+        renderCalendar();
+      }
+    });
+
+    const canvas = document.getElementById("ambient-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const particles = Array.from({ length: 55 }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2 + 0.7,
+      speed: Math.random() * 0.65 + 0.25,
+      tint: i % 5 === 0 ? "rgba(228, 197, 136, 0.45)" : "rgba(225, 212, 255, 0.45)"
+    }));
+
+    function animateAmbient() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        ctx.fillStyle = p.tint;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.y += p.speed;
+        p.x += Math.sin(p.y * 0.008) * 0.3;
+
+        if (p.y > height) {
+          p.y = -5;
+          p.x = Math.random() * width;
+        }
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    renderCalendar();
+    animateAmbient();
+  </script>
+</body>
+</html>
